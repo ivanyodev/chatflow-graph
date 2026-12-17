@@ -1,0 +1,10 @@
+{
+  "name": "Chatflow Graph",
+  "short_name": "Chatflow",
+  "description": "Constructor visual de flujos de chat.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#12141a",
+  "theme_color": "#12141a",
+  "lang": "es"
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatflow Graph | Constructor visual de flujos de chat</title>
+<meta name="description" content="Crea, organiza y exporta flujos de conversación visuales con Chatflow Graph. Diseña menús, mensajes, condiciones, variables y consultas para tus chatbots.">
+<meta name="keywords" content="constructor de flujos de chat, chatbot, flujo conversacional, editor visual, Chatflow Graph">
+<meta name="author" content="Chatflow Graph">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#12141a">
+<meta name="application-name" content="Chatflow Graph">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chatflow Graph">
+<meta property="og:title" content="Chatflow Graph | Constructor visual de flujos de chat">
+<meta property="og:description" content="Diseña menús, mensajes, condiciones, variables y consultas para crear flujos de conversación visuales.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="assets/images/preview.jpeg">
+<meta property="og:image:alt" content="Chatflow Graph, constructor visual de flujos de chat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chatflow Graph | Constructor visual de flujos de chat">
+<meta name="twitter:description" content="Crea y exporta flujos de conversación visuales con Chatflow Graph.">
+<meta name="twitter:image" content="assets/images/preview.jpeg">
+<meta name="twitter:image:alt" content="Chatflow Graph, constructor visual de flujos de chat">
+<link rel="icon" href="assets/images/favicon.ico" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chatflow Graph",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "description": "Constructor visual para diseñar, organizar y exportar flujos de conversación de chat.",
+  "featureList": [
+    "Editor visual de flujos",
+    "Mensajes y menús de conversación",
+    "Condiciones y variables",
+    "Consultas de base de datos",
+    "Importación y exportación JSON"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300,0,0" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/nodes.css">
+<link rel="stylesheet" href="assets/css/overlays.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="material-symbols-outlined brand__logo" aria-hidden="true">account_tree</span>
+      <input id="flow-name" class="brand__name" value="Flujo sin título" aria-label="Nombre del flujo">
+    </div>
+    <div class="metrics" aria-live="polite">
+      <span class="metric">Nodos <strong id="metric-nodes">0</strong></span>
+      <span class="metric">Conexiones <strong id="metric-edges">0</strong></span>
+    </div>
+    <span id="save-status" class="save-status" aria-live="polite">Sin cambios</span>
+    <div class="actions">
+      <button id="btn-variables" class="btn" type="button" title="Gestionar variables externas">
+        <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
+        Variables
+      </button>
+      <button id="btn-import" class="btn">
+        <span class="material-symbols-outlined" aria-hidden="true">file_open</span>
+        Importar JSON
+      </button>
+      <button id="btn-export" class="btn btn--primary">
+        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+        Exportar JSON
+      </button>
+      <input id="file-input" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar__head">
+      <h2>Componentes</h2>
+      <button id="sidebar-toggle" class="sidebar__toggle" type="button"
+        aria-label="Colapsar panel de componentes" aria-expanded="true" aria-controls="palette"
+        title="Colapsar panel">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+    </div>
+    <p class="sidebar__hint">Arrastra un componente al lienzo.</p>
+    <div id="palette" class="palette"></div>
+  </aside>
+
+  <main id="canvas" class="canvas">
+    <div id="world" class="world">
+      <svg id="edges" class="edges"></svg>
+      <div id="nodes" class="nodes"></div>
+    </div>
+    <div id="empty" class="empty" hidden>Arrastra un componente desde la izquierda para empezar.</div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button data-zoom="out" title="Alejar" aria-label="Alejar">
+        <span class="material-symbols-outlined" aria-hidden="true">zoom_out</span>
+      </button>
+      <span class="js-zoom-level">100%</span>
+      <button data-zoom="in" title="Acercar" aria-label="Acercar">
+        <span class="material-symbols-outlined" aria-hidden="true">zoom_in</span>
+      </button>
+      <button data-zoom="fit" title="Ajustar a la vista" aria-label="Ajustar a la vista">
+        <span class="material-symbols-outlined" aria-hidden="true">fit_screen</span>
+      </button>
+      <button data-zoom="reset" title="Restablecer zoom" aria-label="Restablecer zoom">
+        <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Rueda: zoom · Arrastra el fondo: mover · Clic derecho en un nodo: propiedades · Suprimir: eliminar</span>
+    <span>Zoom <span class="js-zoom-level">100%</span></span>
+  </footer>
+  <div id="ctx" class="ctx" role="menu" hidden></div>
+  <dialog id="props" class="modal" aria-labelledby="props-title">
+    <header class="modal__head">
+      <h2 id="props-title">Propiedades del nodo</h2>
+      <button id="props-close" class="modal__close" aria-label="Cerrar">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="props-body" class="modal__body"></div>
+  </dialog>
+  <dialog id="variables-modal" class="modal" aria-labelledby="variables-title">
+    <header class="modal__head">
+      <h2 id="variables-title">Variables externas</h2>
+      <button id="variables-close" class="modal__close" aria-label="Cerrar">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="modal__body">
+      <label class="field field--wide">
+        <span>Una variable por línea, sin llaves</span>
+        <textarea id="variables-input" rows="8" placeholder="cliente_id&#10;canal"></textarea>
+      </label>
+      <ul id="variables-issues" class="issues" aria-live="polite"></ul>
+      <div class="dialog-actions">
+        <button id="variables-cancel" class="btn" type="button">Cancelar</button>
+        <button id="variables-save" class="btn btn--primary" type="button">Guardar variables</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</div>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

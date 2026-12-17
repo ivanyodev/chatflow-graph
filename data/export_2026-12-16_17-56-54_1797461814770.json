@@ -1,0 +1,2983 @@
+{
+  "schema": "flowbuilder/1",
+  "name": "Autogestión de clientes y consultas para visitantes",
+  "exportedAt": "2026-12-16T22:56:54.770Z",
+  "nodes": [
+    {
+      "id": "n-saludo",
+      "titulo": "Saludo inicial",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:36:05.333Z",
+      "es_inicio": true,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": -494,
+      "y": 210,
+      "config": {
+        "texto": "¡Hola! Qué gusto tenerte por aquí. ¿Cómo podemos ayudarte?",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-menu-inicio",
+      "titulo": "Menú de inicio",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:36:02.741Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": -214,
+      "y": 165,
+      "config": {
+        "pregunta": "¿Ya eres cliente o estás aquí como visitante?",
+        "variable": "opcion_inicio",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-cliente",
+            "etiqueta": "Soy cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          },
+          {
+            "id": "op-visitante",
+            "etiqueta": "Soy visitante",
+            "valor": "visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-cliente-no-incluido",
+      "titulo": "Capturar DNI del cliente",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:36:40.390Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "entrada",
+      "x": 464,
+      "y": -581,
+      "config": {
+        "pregunta": "Para entrar a tu autogestión, escribe tu DNI de 8 dígitos, por favor.",
+        "variable": "numero_documento_dni",
+        "tipo_dato": "texto",
+        "obligatorio": true,
+        "formato_requerido": "^[0-9]{8}$"
+      }
+    },
+    {
+      "id": "n-cliente-dni-invalido",
+      "titulo": "DNI con formato inválido",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-12-15T19:34:51.682Z",
+      "fecha_modificado": "2026-12-15T19:34:51.682Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 785,
+      "y": -373,
+      "config": {
+        "pregunta": "Ese DNI no tiene el formato esperado. Debe tener 8 dígitos. ¿Qué te gustaría hacer?",
+        "variable": "accion_dni_invalido",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-dni-invalido-reintentar",
+            "etiqueta": "Ingresar mi DNI nuevamente",
+            "valor": "reintentar",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-dni-invalido-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-recuperar-cliente-no-incluido",
+      "titulo": "Menú de autogestión del cliente",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:35:10.608Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 1435,
+      "y": -885,
+      "config": {
+        "pregunta": "¿Qué te gustaría consultar?",
+        "variable": "opcion_autogestion_cliente",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-cliente-compras",
+            "etiqueta": "Historial de compras",
+            "valor": "compras",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          },
+          {
+            "id": "op-cliente-pagos",
+            "etiqueta": "Historial de pagos",
+            "valor": "pagos",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          },
+          {
+            "id": "op-cliente-datos",
+            "etiqueta": "Mis datos personales",
+            "valor": "datos",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          },
+          {
+            "id": "op-cliente-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-inicio-no-reconocido",
+      "titulo": "Opción de inicio no reconocida",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:32:09.472Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 387,
+      "y": 1132,
+      "config": {
+        "texto": "No logré reconocer esa opción. Elige una de las opciones disponibles y con gusto te ayudo.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-recuperar-inicio-no-reconocido",
+      "titulo": "Recuperar opción de inicio no reconocida",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:28:49.821Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 896,
+      "y": 1782,
+      "config": {
+        "pregunta": "¿A dónde te gustaría ir?",
+        "variable": "accion_inicio_no_reconocido",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-inicio-reintentar-menu",
+            "etiqueta": "Ver el menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          },
+          {
+            "id": "op-inicio-ir-visitante",
+            "etiqueta": "Ir al menú de visitantes",
+            "valor": "visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-menu-visitante",
+      "titulo": "Menú de visitante",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:33:47.048Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 387,
+      "y": 807,
+      "config": {
+        "pregunta": "¿Qué información te gustaría encontrar?",
+        "variable": "opcion_visitante",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-servicios",
+            "etiqueta": "Servicios",
+            "valor": "servicios",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          },
+          {
+            "id": "op-productos",
+            "etiqueta": "Productos",
+            "valor": "productos",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "ninguna"
+            }
+          },
+          {
+            "id": "op-volver-inicio",
+            "etiqueta": "Ir al menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-visitante-no-reconocido",
+      "titulo": "Opción de visitante no reconocida",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:30.834Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 890,
+      "y": 1498,
+      "config": {
+        "texto": "No logré reconocer esa opción. Elige una de las opciones disponibles y con gusto te ayudo.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-recuperar-visitante-no-reconocido",
+      "titulo": "Recuperar opción de visitante no reconocida",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:14.309Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 1234,
+      "y": 1456,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer ahora?",
+        "variable": "accion_visitante_no_reconocido",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-visitante-reintentar-menu",
+            "etiqueta": "Ver el menú de visitantes",
+            "valor": "visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-visitante-ir-inicio",
+            "etiqueta": "Volver al menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-entrada-termino",
+      "titulo": "Capturar término de servicio",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:34:16.986Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "entrada",
+      "x": 924,
+      "y": 454,
+      "config": {
+        "pregunta": "¿Qué servicio te gustaría encontrar? Escribe su nombre, por favor.",
+        "variable": "termino_servicio",
+        "tipo_dato": "texto",
+        "obligatorio": true,
+        "formato_requerido": "\\S"
+      }
+    },
+    {
+      "id": "n-consulta-servicios",
+      "titulo": "Buscar servicios",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:28:17.341Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_query",
+      "x": 1248,
+      "y": 417,
+      "config": {
+        "conexion": "db_intracore",
+        "tabla": "tbl_servicios",
+        "columnas": "id, codigo, nombre, descripcion, precio_venta, duracion_estimada_minutos",
+        "joins": [],
+        "condiciones": [
+          {
+            "id": "where-nombre-like",
+            "campo": "nombre",
+            "operador": "LIKE",
+            "valor": "%{{termino_servicio}}%"
+          },
+          {
+            "id": "where-servicio-empresa",
+            "campo": "empresa_id",
+            "operador": "=",
+            "valor": "{{empresa_id}}"
+          },
+          {
+            "id": "where-servicio-visible",
+            "campo": "visible_web",
+            "operador": "=",
+            "valor": "1"
+          },
+          {
+            "id": "where-servicio-estado",
+            "campo": "estado",
+            "operador": "=",
+            "valor": "activo"
+          },
+          {
+            "id": "where-servicio-no-eliminado",
+            "campo": "deleted_at",
+            "operador": "IS NULL",
+            "valor": ""
+          },
+          {
+            "id": "where-servicio-slug-exists",
+            "campo": "slug",
+            "operador": "IS NOT NULL",
+            "valor": ""
+          },
+          {
+            "id": "where-servicio-slug-not-empty",
+            "campo": "slug",
+            "operador": "!=",
+            "valor": ""
+          }
+        ],
+        "where_operator": "AND",
+        "ordenar_por": "nombre, id",
+        "direccion": "ASC",
+        "limite": 100,
+        "guardar_en": "servicios_encontrados"
+      }
+    },
+    {
+      "id": "n-resultados-servicios",
+      "titulo": "Formatear servicios encontrados",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:28:09.129Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_response",
+      "x": 1641,
+      "y": 273,
+      "config": {
+        "sourceVariable": "servicios_encontrados",
+        "title": "Servicios encontrados",
+        "itemTemplate": "{{index}}. {{nombre}}",
+        "view": "list",
+        "empty": "No se encontraron servicios.",
+        "variable": "lista_servicios"
+      }
+    },
+    {
+      "id": "n-mensaje-lista",
+      "titulo": "Mostrar lista de servicios",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T09:49:26.764Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1969,
+      "y": 240,
+      "config": {
+        "texto": "¡Encontré estos servicios para ti!\n{{lista_servicios}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-entrada-numero",
+      "titulo": "Capturar número del servicio",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:31:32.509Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "entrada",
+      "x": 2288,
+      "y": 260,
+      "config": {
+        "pregunta": "Elige el número del servicio que te interesa.",
+        "variable": "numero_servicio",
+        "tipo_dato": "numero",
+        "obligatorio": true,
+        "formato_requerido": "^[1-9]\\d*$"
+      }
+    },
+    {
+      "id": "n-seleccionar-item",
+      "titulo": "Seleccionar servicio por número",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:31:38.279Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "select_item",
+      "x": 2611,
+      "y": 230,
+      "config": {
+        "variable_lista": "servicios_encontrados",
+        "variable_indice": "numero_servicio",
+        "variable_salida": "servicio_seleccionado"
+      }
+    },
+    {
+      "id": "n-mensaje-detalle",
+      "titulo": "Mostrar detalle del servicio",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:31:42.544Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 2952,
+      "y": 229,
+      "config": {
+        "texto": "Aquí tienes los detalles:\n{{servicio_seleccionado.nombre}}\nCódigo: {{servicio_seleccionado.codigo}}\nPrecio: {{servicio_seleccionado.precio_venta}}\n{{servicio_seleccionado.descripcion}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-despues-servicio",
+      "titulo": "Continuar después del servicio",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:31:53.616Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 3292,
+      "y": 152,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer ahora?",
+        "variable": "accion_despues_servicio",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-despues-servicio-buscar",
+            "etiqueta": "Buscar otro servicio",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino"
+            }
+          },
+          {
+            "id": "op-despues-servicio-visitante",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-despues-servicio-inicio",
+            "etiqueta": "Volver al menú de inicio",
+            "valor": "menu_inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-numero-invalido",
+      "titulo": "Número de servicio no válido",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:31:46.776Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 2969,
+      "y": 461,
+      "config": {
+        "texto": "Ese número no aparece en la lista. Revísala y vuelve a intentarlo, por favor.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-recuperar-seleccion",
+      "titulo": "Recuperar selección de servicio inválida",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:31:50.489Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 3292,
+      "y": 408,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer?",
+        "variable": "accion_seleccion_invalida",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-elegir-otro-numero",
+            "etiqueta": "Probar con otro número",
+            "valor": "elegir_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-numero"
+            }
+          },
+          {
+            "id": "op-buscar-otro-servicio",
+            "etiqueta": "Buscar otro servicio",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino"
+            }
+          },
+          {
+            "id": "op-volver-menu-visitante",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-sin-resultados",
+      "titulo": "Sin servicios coincidentes",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:28:02.606Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1640,
+      "y": 463,
+      "config": {
+        "texto": "No encontré servicios con ese nombre. Puedes probar con otra búsqueda.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-recuperar-sin-resultados",
+      "titulo": "Opciones sin servicios",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:27:52.821Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 1966,
+      "y": 434,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer?",
+        "variable": "accion_sin_resultados",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-reintentar-busqueda",
+            "etiqueta": "Buscar otro servicio",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino"
+            }
+          },
+          {
+            "id": "op-volver-menu-sin-resultados",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-inicio-sin-resultados",
+            "etiqueta": "Ir al menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-error-consulta",
+      "titulo": "Error al consultar servicios",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:27:59.277Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1644,
+      "y": 710,
+      "config": {
+        "texto": "Lo siento, ahora mismo no puedo consultar los servicios. Prueba de nuevo en un momento, por favor.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-recuperar-error",
+      "titulo": "Opciones después del error de servicios",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:27:51.333Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 1974,
+      "y": 690,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer?",
+        "variable": "accion_error_consulta",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-reintentar-error",
+            "etiqueta": "Probar otra búsqueda",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino"
+            }
+          },
+          {
+            "id": "op-volver-menu-error",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-inicio-error",
+            "etiqueta": "Ir al menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-entrada-termino-producto",
+      "titulo": "Capturar término de producto",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:35.349Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "entrada",
+      "x": 925,
+      "y": 1238,
+      "config": {
+        "pregunta": "¿Qué producto te gustaría encontrar? Escribe su nombre, por favor.",
+        "variable": "termino_producto",
+        "tipo_dato": "texto",
+        "obligatorio": true,
+        "formato_requerido": "\\S"
+      }
+    },
+    {
+      "id": "n-consulta-productos",
+      "titulo": "Buscar productos",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:10.780Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_query",
+      "x": 1231,
+      "y": 1197,
+      "config": {
+        "conexion": "db_intracore",
+        "tabla": "tbl_productos",
+        "columnas": "id, sku, nombre, descripcion, precio_venta",
+        "joins": [],
+        "condiciones": [
+          {
+            "id": "where-producto-nombre-like",
+            "campo": "nombre",
+            "operador": "LIKE",
+            "valor": "%{{termino_producto}}%"
+          },
+          {
+            "id": "where-producto-empresa",
+            "campo": "empresa_id",
+            "operador": "=",
+            "valor": "{{empresa_id}}"
+          },
+          {
+            "id": "where-producto-visible",
+            "campo": "visible_web",
+            "operador": "=",
+            "valor": "1"
+          },
+          {
+            "id": "where-producto-estado",
+            "campo": "estado",
+            "operador": "=",
+            "valor": "activo"
+          },
+          {
+            "id": "where-producto-no-eliminado",
+            "campo": "deleted_at",
+            "operador": "IS NULL",
+            "valor": ""
+          },
+          {
+            "id": "where-producto-slug-exists",
+            "campo": "slug",
+            "operador": "IS NOT NULL",
+            "valor": ""
+          },
+          {
+            "id": "where-producto-slug-not-empty",
+            "campo": "slug",
+            "operador": "!=",
+            "valor": ""
+          }
+        ],
+        "where_operator": "AND",
+        "ordenar_por": "nombre, id",
+        "direccion": "ASC",
+        "limite": 100,
+        "guardar_en": "productos_encontrados"
+      }
+    },
+    {
+      "id": "n-resultados-productos",
+      "titulo": "Formatear productos encontrados",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:01.230Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_response",
+      "x": 1649,
+      "y": 1103,
+      "config": {
+        "sourceVariable": "productos_encontrados",
+        "title": "Productos encontrados",
+        "itemTemplate": "{{index}}. {{nombre}}",
+        "view": "list",
+        "empty": "No se encontraron productos.",
+        "variable": "lista_productos"
+      }
+    },
+    {
+      "id": "n-mensaje-lista-productos",
+      "titulo": "Mostrar lista de productos",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T09:49:48.428Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1992,
+      "y": 1044,
+      "config": {
+        "texto": "¡Encontré estos productos para ti!\n{{lista_productos}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-entrada-numero-producto",
+      "titulo": "Capturar número del producto",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:40.969Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "entrada",
+      "x": 2314,
+      "y": 1044,
+      "config": {
+        "pregunta": "Elige el número del producto que te interesa.",
+        "variable": "numero_producto",
+        "tipo_dato": "numero",
+        "obligatorio": true,
+        "formato_requerido": "^[1-9]\\d*$"
+      }
+    },
+    {
+      "id": "n-seleccionar-item-producto",
+      "titulo": "Seleccionar ítem producto",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:43.746Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "select_item",
+      "x": 2645,
+      "y": 1002,
+      "config": {
+        "variable_lista": "productos_encontrados",
+        "variable_indice": "numero_producto",
+        "variable_salida": "producto_seleccionado"
+      }
+    },
+    {
+      "id": "n-detalle-producto",
+      "titulo": "Mostrar detalle del producto",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:59.601Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 2953,
+      "y": 1013,
+      "config": {
+        "texto": "Aquí tienes los detalles:\n{{producto_seleccionado.nombre}}\nSKU: {{producto_seleccionado.sku}}\nPrecio: {{producto_seleccionado.precio_venta}}\n{{producto_seleccionado.descripcion}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-despues-producto",
+      "titulo": "Continuar después del producto",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:27:06.626Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 3299,
+      "y": 938,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer ahora?",
+        "variable": "accion_despues_producto",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-despues-producto-buscar",
+            "etiqueta": "Buscar otro producto",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino-producto"
+            }
+          },
+          {
+            "id": "op-despues-producto-visitante",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-despues-producto-inicio",
+            "etiqueta": "Volver al menú de inicio",
+            "valor": "menu_inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-numero-producto-invalido",
+      "titulo": "Número de producto no válido",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:26:57.912Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 2958,
+      "y": 1255,
+      "config": {
+        "texto": "Ese número no aparece en la lista. Revísala y vuelve a intentarlo, por favor.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-recuperar-seleccion-producto",
+      "titulo": "Recuperar selección de producto",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:27:03.381Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 3304,
+      "y": 1216,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer?",
+        "variable": "accion_seleccion_producto",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-elegir-otro-numero-producto",
+            "etiqueta": "Probar con otro número",
+            "valor": "elegir_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-numero-producto"
+            }
+          },
+          {
+            "id": "op-buscar-otro-producto",
+            "etiqueta": "Buscar otro producto",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino-producto"
+            }
+          },
+          {
+            "id": "op-volver-menu-productos",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-productos-sin-resultados",
+      "titulo": "Sin productos coincidentes",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:25:57.767Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1657,
+      "y": 1310,
+      "config": {
+        "texto": "No encontré productos con ese nombre. Puedes probar con otra búsqueda.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-productos-recuperar-sin-resultados",
+      "titulo": "Opciones sin productos",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:24:58.911Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2022,
+      "y": 1269,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer?",
+        "variable": "accion_sin_productos",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-reintentar-productos",
+            "etiqueta": "Buscar otro producto",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino-producto"
+            }
+          },
+          {
+            "id": "op-menu-visitante-sin-productos",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-inicio-sin-productos",
+            "etiqueta": "Ir al menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-error-consulta-productos",
+      "titulo": "Error al consultar productos",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:25:56.229Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1656,
+      "y": 1553,
+      "config": {
+        "texto": "Lo siento, ahora mismo no puedo consultar los productos. Prueba de nuevo en un momento, por favor.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-productos-recuperar-error",
+      "titulo": "Opciones después del error de productos",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T14:30:00.000Z",
+      "fecha_modificado": "2026-11-17T06:24:57.071Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2029,
+      "y": 1527,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer?",
+        "variable": "accion_error_productos",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-reintentar-error-productos",
+            "etiqueta": "Probar otra búsqueda",
+            "valor": "buscar_otro",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-entrada-termino-producto"
+            }
+          },
+          {
+            "id": "op-menu-visitante-error-productos",
+            "etiqueta": "Volver al menú de visitantes",
+            "valor": "menu_visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          },
+          {
+            "id": "op-inicio-error-productos",
+            "etiqueta": "Ir al menú de inicio",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-consulta-cliente",
+      "titulo": "Validar DNI y buscar cliente",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:36:38.282Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_query",
+      "x": 785,
+      "y": -637,
+      "config": {
+        "conexion": "db_intracore",
+        "tabla": "tbl_clientes",
+        "columnas": "tbl_clientes.id AS cliente_id, tbl_personas.nombres AS nombre, tbl_personas.apellidos AS apellido, tbl_persona_telefonos.telefono AS celular, tbl_personas.tipo_documento AS tipo_documento, tbl_personas.numero_documento AS numero_documento",
+        "joins": [
+          {
+            "tipo": "INNER",
+            "tabla": "tbl_personas",
+            "campo": "tbl_clientes.persona_id",
+            "campo_relacionado": "tbl_personas.id"
+          },
+          {
+            "tipo": "LEFT",
+            "tabla": "tbl_persona_telefonos",
+            "campo": "tbl_personas.id",
+            "campo_relacionado": "tbl_persona_telefonos.persona_id"
+          }
+        ],
+        "condiciones": [
+          {
+            "id": "where-cliente-empresa",
+            "campo": "tbl_clientes.empresa_id",
+            "operador": "=",
+            "valor": "{{empresa_id}}"
+          },
+          {
+            "id": "where-cliente-natural",
+            "campo": "tbl_clientes.tipo_cliente",
+            "operador": "=",
+            "valor": "natural"
+          },
+          {
+            "id": "where-cliente-no-eliminado",
+            "campo": "tbl_clientes.deleted_at",
+            "operador": "IS NULL",
+            "valor": ""
+          },
+          {
+            "id": "where-persona-dni",
+            "campo": "tbl_personas.numero_documento",
+            "operador": "=",
+            "valor": "{{numero_documento_dni}}"
+          },
+          {
+            "id": "where-persona-tipo-dni",
+            "campo": "tbl_personas.tipo_documento",
+            "operador": "=",
+            "valor": "DNI"
+          },
+          {
+            "id": "where-persona-no-eliminada",
+            "campo": "tbl_personas.deleted_at",
+            "operador": "IS NULL",
+            "valor": ""
+          },
+          {
+            "id": "where-telefono-no-eliminado",
+            "campo": "tbl_persona_telefonos.deleted_at",
+            "operador": "IS NULL",
+            "valor": ""
+          }
+        ],
+        "where_operator": "AND",
+        "ordenar_por": "tbl_persona_telefonos.es_principal",
+        "direccion": "DESC",
+        "limite": 1,
+        "guardar_en": "clientes_encontrados"
+      }
+    },
+    {
+      "id": "n-seleccionar-cliente",
+      "titulo": "Tomar cliente encontrado",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:35:29.441Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "transform",
+      "x": 1114,
+      "y": -787,
+      "config": {
+        "origen": "clientes_encontrados",
+        "operacion": "select_by_index",
+        "indice": 0,
+        "destino": "cliente_activo"
+      }
+    },
+    {
+      "id": "n-cliente-no-encontrado",
+      "titulo": "DNI sin cliente asociado",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:36:29.702Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 1117,
+      "y": -598,
+      "config": {
+        "pregunta": "No encontré un cliente asociado a ese DNI. Revisa el número y elige cómo quieres continuar:",
+        "variable": "accion_dni_no_encontrado",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-dni-reintentar",
+            "etiqueta": "Volver a ingresar mi DNI",
+            "valor": "reintentar",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-dni-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-cliente-consulta-error",
+      "titulo": "Error al validar DNI",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:36:36.024Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 1117,
+      "y": -373,
+      "config": {
+        "pregunta": "Lo siento, ahora mismo no puedo validar el DNI. ¿Qué te gustaría hacer?",
+        "variable": "accion_error_dni",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-dni-error-reintentar",
+            "etiqueta": "Intentar nuevamente",
+            "valor": "reintentar",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-dni-error-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-cliente-menu-no-reconocido",
+      "titulo": "Opción del menú cliente no reconocida",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:37:01.898Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1972,
+      "y": -88,
+      "config": {
+        "texto": "No logré reconocer esa opción. Elige una de las opciones disponibles y con gusto te ayudo.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-cliente-menu-recuperar",
+      "titulo": "Recuperar menú del cliente",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:33:16.189Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2290,
+      "y": -114,
+      "config": {
+        "pregunta": "¿A dónde te gustaría ir?",
+        "variable": "accion_menu_cliente_invalida",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-menu-cliente-reintentar",
+            "etiqueta": "Mostrar menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-menu-cliente-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-consulta-historial-compras",
+      "titulo": "Consultar historial de compras",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:37:14.961Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_query",
+      "x": 1903,
+      "y": -1500,
+      "config": {
+        "conexion": "db_intracore",
+        "tabla": "tbl_ventas_detalles",
+        "columnas": "tbl_ventas.fecha_emision AS fecha_emision, tbl_ventas.tipo_comprobante AS tipo_comprobante, tbl_ventas.serie AS serie, tbl_ventas.numero AS numero, tbl_ventas_detalles.item_nombre AS item_nombre, tbl_ventas_detalles.cantidad AS cantidad, tbl_ventas_detalles.precio_unitario AS precio_unitario, tbl_ventas_detalles.subtotal AS subtotal",
+        "joins": [
+          {
+            "tipo": "INNER",
+            "tabla": "tbl_ventas",
+            "campo": "tbl_ventas_detalles.venta_id",
+            "campo_relacionado": "tbl_ventas.id"
+          }
+        ],
+        "condiciones": [
+          {
+            "id": "where-compras-empresa-detalle",
+            "campo": "tbl_ventas_detalles.empresa_id",
+            "operador": "=",
+            "valor": "{{empresa_id}}"
+          },
+          {
+            "id": "where-compras-empresa-venta",
+            "campo": "tbl_ventas.empresa_id",
+            "operador": "=",
+            "valor": "{{empresa_id}}"
+          },
+          {
+            "id": "where-compras-cliente",
+            "campo": "tbl_ventas.cliente_id",
+            "operador": "=",
+            "valor": "{{cliente_activo.cliente_id}}"
+          },
+          {
+            "id": "where-compras-completadas",
+            "campo": "tbl_ventas.estado",
+            "operador": "=",
+            "valor": "completada"
+          },
+          {
+            "id": "where-compras-no-eliminadas",
+            "campo": "tbl_ventas.deleted_at",
+            "operador": "IS NULL",
+            "valor": ""
+          }
+        ],
+        "where_operator": "AND",
+        "ordenar_por": "tbl_ventas.fecha_emision, tbl_ventas_detalles.id",
+        "direccion": "DESC",
+        "limite": 100,
+        "guardar_en": "compras_cliente"
+      }
+    },
+    {
+      "id": "n-resultados-historial-compras",
+      "titulo": "Formatear historial de compras",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:15.582Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_response",
+      "x": 2252,
+      "y": -1658,
+      "config": {
+        "sourceVariable": "compras_cliente",
+        "title": "Historial de compras",
+        "itemTemplate": "{{index}}. {{fecha_emision}} | {{item_nombre}} | {{cantidad}} x {{precio_unitario}} = {{subtotal}} ({{tipo_comprobante}} {{serie}}-{{numero}})",
+        "view": "list",
+        "empty": "No se encontraron compras.",
+        "variable": "lista_compras_cliente"
+      }
+    },
+    {
+      "id": "n-mensaje-historial-compras",
+      "titulo": "Mostrar historial de compras",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:17.573Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 2540,
+      "y": -1651,
+      "config": {
+        "texto": "Aquí tienes tus compras registradas:\n{{lista_compras_cliente}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-despues-historial-compras",
+      "titulo": "Continuar después de compras",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:19.579Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2824,
+      "y": -1674,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer ahora?",
+        "variable": "accion_despues_compras",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-compras-menu-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-compras-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-compras-sin-registros",
+      "titulo": "Compras sin registros",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:21.603Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2259,
+      "y": -1465,
+      "config": {
+        "pregunta": "Todavía no tienes compras completadas registradas. ¿Qué te gustaría hacer?",
+        "variable": "accion_compras_vacias",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-compras-vacias-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-compras-vacias-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-compras-error",
+      "titulo": "Error al consultar compras",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:24.563Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2267,
+      "y": -1233,
+      "config": {
+        "pregunta": "Lo siento, ahora mismo no puedo consultar tus compras. ¿Qué te gustaría hacer?",
+        "variable": "accion_error_compras",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-compras-error-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-compras-error-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-consulta-historial-pagos",
+      "titulo": "Consultar historial de pagos",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:37:20.564Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_query",
+      "x": 1923,
+      "y": -837,
+      "config": {
+        "conexion": "db_intracore",
+        "tabla": "tbl_cobros",
+        "columnas": "tbl_cobros.fecha_cobro AS fecha_cobro, tbl_cobros.metodo_pago AS metodo_pago, tbl_cobros.modo AS modo, tbl_cobros.monto_total_cobrado AS monto_total_cobrado, tbl_cobros.referencia_operacion AS referencia_operacion, tbl_cobros.venta_id AS venta_id",
+        "joins": [],
+        "condiciones": [
+          {
+            "id": "where-pagos-empresa",
+            "campo": "tbl_cobros.empresa_id",
+            "operador": "=",
+            "valor": "{{empresa_id}}"
+          },
+          {
+            "id": "where-pagos-cliente",
+            "campo": "tbl_cobros.cliente_id",
+            "operador": "=",
+            "valor": "{{cliente_activo.cliente_id}}"
+          },
+          {
+            "id": "where-pagos-activos",
+            "campo": "tbl_cobros.estado",
+            "operador": "=",
+            "valor": "activo"
+          }
+        ],
+        "where_operator": "AND",
+        "ordenar_por": "tbl_cobros.fecha_cobro, tbl_cobros.id",
+        "direccion": "DESC",
+        "limite": 100,
+        "guardar_en": "pagos_cliente"
+      }
+    },
+    {
+      "id": "n-resultados-historial-pagos",
+      "titulo": "Formatear historial de pagos",
+      "categoria": "datos",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:31.035Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "database_response",
+      "x": 2273,
+      "y": -969,
+      "config": {
+        "sourceVariable": "pagos_cliente",
+        "title": "Historial de pagos",
+        "itemTemplate": "{{index}}. {{fecha_cobro}} | {{metodo_pago}} | {{monto_total_cobrado}} | Venta #{{venta_id}} | {{referencia_operacion}}",
+        "view": "list",
+        "empty": "No se encontraron pagos.",
+        "variable": "lista_pagos_cliente"
+      }
+    },
+    {
+      "id": "n-mensaje-historial-pagos",
+      "titulo": "Mostrar historial de pagos",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:33.579Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 2542,
+      "y": -970,
+      "config": {
+        "texto": "Aquí tienes tus pagos registrados:\n{{lista_pagos_cliente}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-despues-historial-pagos",
+      "titulo": "Continuar después de pagos",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:36.592Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2837,
+      "y": -984,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer ahora?",
+        "variable": "accion_despues_pagos",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-pagos-menu-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-pagos-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-pagos-sin-registros",
+      "titulo": "Pagos sin registros",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:40.719Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2270,
+      "y": -800,
+      "config": {
+        "pregunta": "Todavía no tienes pagos registrados. ¿Qué te gustaría hacer?",
+        "variable": "accion_pagos_vacios",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-pagos-vacios-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-pagos-vacios-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-pagos-error",
+      "titulo": "Error al consultar pagos",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:42.910Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2272,
+      "y": -601,
+      "config": {
+        "pregunta": "Lo siento, ahora mismo no puedo consultar tus pagos. ¿Qué te gustaría hacer?",
+        "variable": "accion_error_pagos",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-pagos-error-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-pagos-error-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-mensaje-datos-personales",
+      "titulo": "Mostrar datos personales del cliente",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-17T06:37:06.866Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1962,
+      "y": -330,
+      "config": {
+        "texto": "Estos son los datos que tenemos registrados:\nNombre: {{cliente_activo.nombre}}\nApellido: {{cliente_activo.apellido}}\nCelular: {{cliente_activo.celular}}\nTipo de documento: {{cliente_activo.tipo_documento}}\nNúmero de documento: {{cliente_activo.numero_documento}}",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-despues-datos-personales",
+      "titulo": "Continuar después de datos personales",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-11-16T20:15:49.330Z",
+      "fecha_modificado": "2026-11-16T22:57:54.685Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 2279,
+      "y": -348,
+      "config": {
+        "pregunta": "¿Qué te gustaría hacer ahora?",
+        "variable": "accion_despues_datos_personales",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "op-datos-menu-cliente",
+            "etiqueta": "Volver al menú del cliente",
+            "valor": "cliente",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-recuperar-cliente-no-incluido"
+            }
+          },
+          {
+            "id": "op-datos-inicio",
+            "etiqueta": "Ir al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-opcion-no-reconocida",
+      "titulo": "Recuperar opción no reconocida",
+      "categoria": "interaccion",
+      "fecha_creado": "2026-12-16T11:27:35.594Z",
+      "fecha_modificado": "2026-12-16T11:27:35.594Z",
+      "es_inicio": false,
+      "es_final": false,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "menu",
+      "x": 3700,
+      "y": 1650,
+      "config": {
+        "pregunta": "No reconocí esa opción. ¿Cómo quieres continuar?",
+        "variable": "accion_recuperacion_global",
+        "obligatorio": true,
+        "multiple": false,
+        "opciones": [
+          {
+            "id": "opcion-recuperacion-inicio",
+            "etiqueta": "Volver al menú principal",
+            "valor": "inicio",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-inicio"
+            }
+          },
+          {
+            "id": "opcion-recuperacion-visitante",
+            "etiqueta": "Ir al menú de visitantes",
+            "valor": "visitante",
+            "tipo_dato": "string",
+            "reset": false,
+            "accion": {
+              "tipo": "navegacion",
+              "destino": "n-menu-visitante"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-opcion-recuperacion-no-reconocida",
+      "titulo": "Respuesta de recuperación no reconocida (final)",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-12-16T11:27:35.594Z",
+      "fecha_modificado": "2026-12-16T11:27:35.594Z",
+      "es_inicio": false,
+      "es_final": true,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 3970,
+      "y": 1650,
+      "config": {
+        "texto": "No pude reconocer tu respuesta. Inicia una nueva conversación para volver a ver las opciones disponibles.",
+        "retraso_ms": 0
+      }
+    },
+    {
+      "id": "n-busqueda-vacia",
+      "titulo": "Término de búsqueda vacío (final)",
+      "categoria": "comunicacion",
+      "fecha_creado": "2026-12-16T11:27:35.594Z",
+      "fecha_modificado": "2026-12-16T11:27:35.594Z",
+      "es_inicio": false,
+      "es_final": true,
+      "ancho": 220,
+      "alto": 120,
+      "tipo": "mensaje",
+      "x": 1500,
+      "y": 850,
+      "config": {
+        "texto": "No recibí un término de búsqueda válido. Inicia de nuevo la consulta y escribe un término.",
+        "retraso_ms": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-saludo-menu",
+      "from": {
+        "node": "n-saludo",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-menu-inicio"
+      }
+    },
+    {
+      "id": "e-cliente-aviso",
+      "from": {
+        "node": "n-menu-inicio",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-cliente-no-incluido"
+      }
+    },
+    {
+      "id": "e-visitante-menu",
+      "from": {
+        "node": "n-menu-inicio",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-menu-visitante"
+      }
+    },
+    {
+      "id": "e-inicio-default",
+      "from": {
+        "node": "n-menu-inicio",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-inicio-no-reconocido"
+      }
+    },
+    {
+      "id": "e-inicio-no-reconocido-recuperacion",
+      "from": {
+        "node": "n-inicio-no-reconocido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-inicio-no-reconocido"
+      }
+    },
+    {
+      "id": "e-visitante-default",
+      "from": {
+        "node": "n-menu-visitante",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-visitante-no-reconocido"
+      }
+    },
+    {
+      "id": "e-visitante-no-reconocido-recuperacion",
+      "from": {
+        "node": "n-visitante-no-reconocido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-visitante-no-reconocido"
+      }
+    },
+    {
+      "id": "e-servicios-captura",
+      "from": {
+        "node": "n-menu-visitante",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-entrada-termino"
+      }
+    },
+    {
+      "id": "e-captura-consulta",
+      "from": {
+        "node": "n-entrada-termino",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-consulta-servicios"
+      }
+    },
+    {
+      "id": "e-consulta-resultados",
+      "from": {
+        "node": "n-consulta-servicios",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-resultados-servicios"
+      }
+    },
+    {
+      "id": "e-consulta-sin-resultados",
+      "from": {
+        "node": "n-consulta-servicios",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-sin-resultados"
+      }
+    },
+    {
+      "id": "e-consulta-error",
+      "from": {
+        "node": "n-consulta-servicios",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-error-consulta"
+      }
+    },
+    {
+      "id": "e-resultados-lista",
+      "from": {
+        "node": "n-resultados-servicios",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-mensaje-lista"
+      }
+    },
+    {
+      "id": "e-lista-numero",
+      "from": {
+        "node": "n-mensaje-lista",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-entrada-numero"
+      }
+    },
+    {
+      "id": "e-numero-selector",
+      "from": {
+        "node": "n-entrada-numero",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-seleccionar-item"
+      }
+    },
+    {
+      "id": "e-selector-detalle",
+      "from": {
+        "node": "n-seleccionar-item",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-mensaje-detalle"
+      }
+    },
+    {
+      "id": "e-detalle-continuar",
+      "from": {
+        "node": "n-mensaje-detalle",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-despues-servicio"
+      }
+    },
+    {
+      "id": "e-selector-invalido",
+      "from": {
+        "node": "n-seleccionar-item",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-numero-invalido"
+      }
+    },
+    {
+      "id": "e-invalido-recuperacion",
+      "from": {
+        "node": "n-numero-invalido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-seleccion"
+      }
+    },
+    {
+      "id": "e-sin-resultados-opciones",
+      "from": {
+        "node": "n-sin-resultados",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-sin-resultados"
+      }
+    },
+    {
+      "id": "e-error-opciones",
+      "from": {
+        "node": "n-error-consulta",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-error"
+      }
+    },
+    {
+      "id": "e-productos-captura",
+      "from": {
+        "node": "n-menu-visitante",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-entrada-termino-producto"
+      }
+    },
+    {
+      "id": "e-producto-captura-consulta",
+      "from": {
+        "node": "n-entrada-termino-producto",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-consulta-productos"
+      }
+    },
+    {
+      "id": "e-producto-consulta-resultados",
+      "from": {
+        "node": "n-consulta-productos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-resultados-productos"
+      }
+    },
+    {
+      "id": "e-producto-consulta-sin-resultados",
+      "from": {
+        "node": "n-consulta-productos",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-productos-sin-resultados"
+      }
+    },
+    {
+      "id": "e-producto-consulta-error",
+      "from": {
+        "node": "n-consulta-productos",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-error-consulta-productos"
+      }
+    },
+    {
+      "id": "e-producto-resultados-lista",
+      "from": {
+        "node": "n-resultados-productos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-mensaje-lista-productos"
+      }
+    },
+    {
+      "id": "e-producto-lista-numero",
+      "from": {
+        "node": "n-mensaje-lista-productos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-entrada-numero-producto"
+      }
+    },
+    {
+      "id": "e-producto-numero-selector",
+      "from": {
+        "node": "n-entrada-numero-producto",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-seleccionar-item-producto"
+      }
+    },
+    {
+      "id": "e-producto-selector-detalle",
+      "from": {
+        "node": "n-seleccionar-item-producto",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-detalle-producto"
+      }
+    },
+    {
+      "id": "e-producto-detalle-continuar",
+      "from": {
+        "node": "n-detalle-producto",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-despues-producto"
+      }
+    },
+    {
+      "id": "e-producto-selector-invalido",
+      "from": {
+        "node": "n-seleccionar-item-producto",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-numero-producto-invalido"
+      }
+    },
+    {
+      "id": "e-producto-invalido-recuperacion",
+      "from": {
+        "node": "n-numero-producto-invalido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-seleccion-producto"
+      }
+    },
+    {
+      "id": "e-productos-sin-resultados-opciones",
+      "from": {
+        "node": "n-productos-sin-resultados",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-productos-recuperar-sin-resultados"
+      }
+    },
+    {
+      "id": "e-productos-error-opciones",
+      "from": {
+        "node": "n-error-consulta-productos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-productos-recuperar-error"
+      }
+    },
+    {
+      "id": "e-dni-consulta-cliente",
+      "from": {
+        "node": "n-cliente-no-incluido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-consulta-cliente"
+      }
+    },
+    {
+      "id": "e-dni-formato-invalido",
+      "from": {
+        "node": "n-cliente-no-incluido",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-cliente-dni-invalido"
+      }
+    },
+    {
+      "id": "e-cliente-consulta-exito",
+      "from": {
+        "node": "n-consulta-cliente",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-seleccionar-cliente"
+      }
+    },
+    {
+      "id": "e-cliente-consulta-sin-resultados",
+      "from": {
+        "node": "n-consulta-cliente",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-cliente-no-encontrado"
+      }
+    },
+    {
+      "id": "e-cliente-consulta-error",
+      "from": {
+        "node": "n-consulta-cliente",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-cliente-consulta-error"
+      }
+    },
+    {
+      "id": "e-cliente-seleccion-menu",
+      "from": {
+        "node": "n-seleccionar-cliente",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-recuperar-cliente-no-incluido"
+      }
+    },
+    {
+      "id": "e-cliente-menu-compras",
+      "from": {
+        "node": "n-recuperar-cliente-no-incluido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-consulta-historial-compras"
+      }
+    },
+    {
+      "id": "e-cliente-menu-pagos",
+      "from": {
+        "node": "n-recuperar-cliente-no-incluido",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-consulta-historial-pagos"
+      }
+    },
+    {
+      "id": "e-cliente-menu-datos",
+      "from": {
+        "node": "n-recuperar-cliente-no-incluido",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-mensaje-datos-personales"
+      }
+    },
+    {
+      "id": "e-cliente-menu-default",
+      "from": {
+        "node": "n-recuperar-cliente-no-incluido",
+        "port": "4"
+      },
+      "to": {
+        "node": "n-cliente-menu-no-reconocido"
+      }
+    },
+    {
+      "id": "e-cliente-menu-no-reconocido-recuperar",
+      "from": {
+        "node": "n-cliente-menu-no-reconocido",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-cliente-menu-recuperar"
+      }
+    },
+    {
+      "id": "e-compras-consulta-exito",
+      "from": {
+        "node": "n-consulta-historial-compras",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-resultados-historial-compras"
+      }
+    },
+    {
+      "id": "e-compras-sin-resultados",
+      "from": {
+        "node": "n-consulta-historial-compras",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-compras-sin-registros"
+      }
+    },
+    {
+      "id": "e-compras-consulta-error",
+      "from": {
+        "node": "n-consulta-historial-compras",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-compras-error"
+      }
+    },
+    {
+      "id": "e-compras-resultados-mensaje",
+      "from": {
+        "node": "n-resultados-historial-compras",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-mensaje-historial-compras"
+      }
+    },
+    {
+      "id": "e-compras-mensaje-continuar",
+      "from": {
+        "node": "n-mensaje-historial-compras",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-despues-historial-compras"
+      }
+    },
+    {
+      "id": "e-pagos-consulta-exito",
+      "from": {
+        "node": "n-consulta-historial-pagos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-resultados-historial-pagos"
+      }
+    },
+    {
+      "id": "e-pagos-sin-resultados",
+      "from": {
+        "node": "n-consulta-historial-pagos",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-pagos-sin-registros"
+      }
+    },
+    {
+      "id": "e-pagos-consulta-error",
+      "from": {
+        "node": "n-consulta-historial-pagos",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-pagos-error"
+      }
+    },
+    {
+      "id": "e-pagos-resultados-mensaje",
+      "from": {
+        "node": "n-resultados-historial-pagos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-mensaje-historial-pagos"
+      }
+    },
+    {
+      "id": "e-pagos-mensaje-continuar",
+      "from": {
+        "node": "n-mensaje-historial-pagos",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-despues-historial-pagos"
+      }
+    },
+    {
+      "id": "e-datos-personales-continuar",
+      "from": {
+        "node": "n-mensaje-datos-personales",
+        "port": "0"
+      },
+      "to": {
+        "node": "n-despues-datos-personales"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-cliente-dni-invalido",
+      "from": {
+        "node": "n-cliente-dni-invalido",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-recuperar-inicio-no-reconocido",
+      "from": {
+        "node": "n-recuperar-inicio-no-reconocido",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-recuperar-visitante-no-reconocido",
+      "from": {
+        "node": "n-recuperar-visitante-no-reconocido",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-despues-servicio",
+      "from": {
+        "node": "n-despues-servicio",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-recuperar-seleccion",
+      "from": {
+        "node": "n-recuperar-seleccion",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-recuperar-sin-resultados",
+      "from": {
+        "node": "n-recuperar-sin-resultados",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-recuperar-error",
+      "from": {
+        "node": "n-recuperar-error",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-despues-producto",
+      "from": {
+        "node": "n-despues-producto",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-recuperar-seleccion-producto",
+      "from": {
+        "node": "n-recuperar-seleccion-producto",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-productos-recuperar-sin-resultados",
+      "from": {
+        "node": "n-productos-recuperar-sin-resultados",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-productos-recuperar-error",
+      "from": {
+        "node": "n-productos-recuperar-error",
+        "port": "3"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-cliente-no-encontrado",
+      "from": {
+        "node": "n-cliente-no-encontrado",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-cliente-consulta-error",
+      "from": {
+        "node": "n-cliente-consulta-error",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-cliente-menu-recuperar",
+      "from": {
+        "node": "n-cliente-menu-recuperar",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-despues-historial-compras",
+      "from": {
+        "node": "n-despues-historial-compras",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-compras-sin-registros",
+      "from": {
+        "node": "n-compras-sin-registros",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-compras-error",
+      "from": {
+        "node": "n-compras-error",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-despues-historial-pagos",
+      "from": {
+        "node": "n-despues-historial-pagos",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-pagos-sin-registros",
+      "from": {
+        "node": "n-pagos-sin-registros",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-pagos-error",
+      "from": {
+        "node": "n-pagos-error",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-n-despues-datos-personales",
+      "from": {
+        "node": "n-despues-datos-personales",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-fallback-final",
+      "from": {
+        "node": "n-opcion-no-reconocida",
+        "port": "2"
+      },
+      "to": {
+        "node": "n-opcion-recuperacion-no-reconocida"
+      }
+    },
+    {
+      "id": "e-flowbuilder-invalid-n-entrada-termino",
+      "from": {
+        "node": "n-entrada-termino",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-busqueda-vacia"
+      }
+    },
+    {
+      "id": "e-flowbuilder-invalid-n-entrada-numero",
+      "from": {
+        "node": "n-entrada-numero",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-numero-invalido"
+      }
+    },
+    {
+      "id": "e-flowbuilder-invalid-n-entrada-termino-producto",
+      "from": {
+        "node": "n-entrada-termino-producto",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-busqueda-vacia"
+      }
+    },
+    {
+      "id": "e-flowbuilder-invalid-n-entrada-numero-producto",
+      "from": {
+        "node": "n-entrada-numero-producto",
+        "port": "1"
+      },
+      "to": {
+        "node": "n-numero-producto-invalido"
+      }
+    }
+  ],
+  "view": {
+    "x": -752.6588897884017,
+    "y": -453.19006423870206,
+    "zoom": 0.5894869227500006
+  },
+  "variablesExternas": [
+    "empresa_id"
+  ]
+}
